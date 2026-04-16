@@ -1,0 +1,6 @@
+fastapi==0.116.0
+uvicorn[standard]==0.35.0
+sqlalchemy==2.0.43
+httpx==0.28.1
+uuid6==2025.0.1
+pytest==8.4.1
