@@ -4,7 +4,11 @@ import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./profiles.db")
+default_sqlite_url = "sqlite:///./profiles.db"
+if os.getenv("VERCEL"):
+    default_sqlite_url = "sqlite:////tmp/profiles.db"
+
+DATABASE_URL = os.getenv("DATABASE_URL", default_sqlite_url)
 
 engine_kwargs: dict[str, object] = {}
 if DATABASE_URL.startswith("sqlite"):
